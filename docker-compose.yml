@@ -1,14 +1,14 @@
 version: '3.8'
 
 services:
-  db:
+  mysql:
     image: mysql:8.0
     container_name: school_register_db
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: school_register
       MYSQL_USER: school_user
-      MYSQL_PASSWORD: school_password
+      MYSQL_PASSWORD: school_pass
     ports:
       - "3306:3306"
     volumes:
@@ -25,17 +25,14 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=mysql+pymysql://school_user:school_password@db:3306/school_register
+      - DATABASE_URL=mysql+pymysql://school_user:school_pass@mysql:3306/school_register
       - VERSION=1.0.0
       - SEED_SIZE=medium
     depends_on:
-      db:
+      mysql:
         condition: service_healthy
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
-      timeout: 5s
-      retries: 5
-      interval: 10s
+    command: >
+      sh -c "python seed/seed_data.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
 
 volumes:
   mysql_data:
