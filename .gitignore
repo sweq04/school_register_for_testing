@@ -1,0 +1,8 @@
+docs/superpowers/plans
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+.pytest_cache/
+.env
