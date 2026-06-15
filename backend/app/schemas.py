@@ -215,3 +215,9 @@ class NoteResponse(BaseModel):
     date: date
 
     model_config = {"from_attributes": True}
+
+
+# Generic API Response
+class APIResponse(BaseModel):
+    data: Optional[object] = None
+    error: Optional[str] = None
